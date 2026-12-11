@@ -1,0 +1,162 @@
+/* ForecastChart: pannello in rilievo; linee di 2 px che non si deformano, punti e testi in HTML posizionati in %, così a 360 px restano nitidi */
+.forecast-chart {
+  /* Spazio a destra per le etichette di fine linea, uguale per l'area e per i giorni */
+  --end-label-space: 6.5rem;
+  margin-top: var(--space-7);
+
+  /* Pannello: il rilievo che contiene area e giorni */
+  .forecast-chart__panel {
+    padding: var(--space-5) var(--space-5) var(--space-3);
+    border-radius: var(--radius-panel);
+    background: var(--neu-surface);
+    box-shadow: var(--neu-raised);
+  }
+
+  /* Area del grafico: a destra resta lo spazio per le etichette di fine linea */
+  .forecast-chart__plot {
+    position: relative;
+    height: 12rem;
+    margin-inline: var(--space-3) var(--end-label-space);
+  }
+
+  /* Linee: l'SVG si stira su tutta l'area (preserveAspectRatio="none") */
+  .forecast-chart__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* Linea: spessore fisso anche con l'SVG stirato; piena la massima, attenuata la minima */
+  .forecast-chart__line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+
+    &.forecast-chart__line--max {
+      stroke: var(--sky-ink);
+    }
+
+    &.forecast-chart__line--min {
+      stroke: var(--sky-ink-muted);
+    }
+  }
+
+  /* Punti: 8 px col contorno di 2 px nel colore del cielo, così restano leggibili dove toccano la linea */
+  .forecast-chart__dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--sky-bg);
+    transform: translate(-50%, -50%);
+
+    &.forecast-chart__dot--max {
+      background-color: var(--sky-ink);
+    }
+
+    &.forecast-chart__dot--min {
+      background-color: var(--sky-ink-muted);
+    }
+  }
+
+  /* Etichette di fine linea: dicono quale linea è quale, così non serve una legenda */
+  .forecast-chart__end {
+    position: absolute;
+    left: calc(100% + var(--space-3));
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    transform: translateY(-50%);
+
+    &.forecast-chart__end--max {
+      font-weight: 600;
+    }
+
+    &.forecast-chart__end--min {
+      color: var(--sky-ink-muted);
+    }
+  }
+
+  /* Linea verticale del giorno attivo */
+  .forecast-chart__crosshair {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--sky-line);
+    transform: translateX(-50%);
+  }
+
+  /* Riquadro: il valore in evidenza, il nome della linea dopo; a destra della linea verticale, o a sinistra nella metà destra */
+  .forecast-chart__tooltip {
+    position: absolute;
+    top: 0;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-panel);
+    background: var(--neu-surface);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: var(--neu-raised-sm);
+    transform: translateX(var(--space-3));
+
+    &.forecast-chart__tooltip--left {
+      transform: translateX(calc(-100% - var(--space-3)));
+    }
+
+    .forecast-chart__tooltip-day {
+      color: var(--sky-ink-muted);
+    }
+
+    strong {
+      font-size: var(--text-base);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  /* Chiave della linea nel riquadro: un tratto, non un quadratino */
+  .forecast-chart__key {
+    display: inline-block;
+    width: 12px;
+    height: 2px;
+    vertical-align: middle;
+
+    &.forecast-chart__key--max {
+      background-color: var(--sky-ink);
+    }
+
+    &.forecast-chart__key--min {
+      background-color: var(--sky-ink-muted);
+    }
+  }
+
+  /* Colonne invisibili, una per giorno: il bersaglio è tutta la colonna, non la linea di 2 px */
+  .forecast-chart__hit {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+  }
+
+  /* Giorni sotto l'asse: stessi margini laterali dell'area, così ogni nome sta sotto il suo punto */
+  .forecast-chart__days {
+    position: relative;
+    height: 2rem;
+    margin: var(--space-2) var(--end-label-space) 0 var(--space-3);
+    padding: 0;
+    list-style: none;
+
+    li {
+      position: absolute;
+      top: 0;
+      color: var(--sky-ink-muted);
+      font-size: var(--text-sm);
+      transform: translateX(-50%);
+    }
+  }
+}

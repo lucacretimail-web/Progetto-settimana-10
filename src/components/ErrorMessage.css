@@ -1,0 +1,36 @@
+/* ErrorMessage: il fulmine accanto al testo; quando l'errore compare scocca una volta (500 ms), fermo con il movimento ridotto */
+.error-message {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+
+  .error-message__bolt {
+    display: inline-block;
+    animation: bolt-strike 500ms ease-out both;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+/* Scocca: compare scendendo di 4 px, si spegne a metà e si riaccende */
+@keyframes bolt-strike {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  55% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}

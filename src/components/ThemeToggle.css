@@ -1,0 +1,10 @@
+/* ThemeToggle: pulsante tondo di 44 px; acceso resta affondato, come un interruttore */
+.theme-toggle {
+  width: 44px;
+  padding: 0;
+
+  &[aria-pressed='true'] {
+    background: var(--neu-surface-pressed);
+    box-shadow: var(--neu-inset);
+  }
+}

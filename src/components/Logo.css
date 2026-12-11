@@ -1,0 +1,62 @@
+/* Logo: la scritta da insegna e, accanto, l'ingranaggio in rilievo; tutto nell'inchiostro e nelle ombre del cielo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  /* Scritta da insegna: «Stazione» piccola e spaziata sopra, «Meteo» stretta e pesante sotto (asse wdth del font al 75%) */
+  .logo__words {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .logo__small {
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+  }
+
+  .logo__big {
+    font-size: 1.75rem;
+    font-weight: 800;
+    font-stretch: 75%;
+    letter-spacing: 0.02em;
+  }
+
+  /* Ingranaggio: pieno nell'inchiostro, così si stacca da ogni cielo (scuro sul chiaro, bianco sul notte); l'ombra lo solleva, e drop-shadow segue i denti, box-shadow farebbe un cerchio */
+  .logo__gear {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 56px;
+    height: 56px;
+
+    svg {
+      position: absolute;
+      inset: 0;
+      fill: currentColor;
+      filter: var(--neu-drop-shadow);
+    }
+  }
+
+  /* Vasca: il centro affondato col 76, come la manopola della qualità dell'aria ma con ombre piccole, adatte a 30 px */
+  .logo__well {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--neu-surface-pressed);
+    box-shadow:
+      inset 2px 2px 4px var(--neu-dark),
+      inset -2px -2px 4px var(--neu-light);
+    font-size: 0.875rem;
+    font-weight: 800;
+    font-stretch: 75%;
+    line-height: 1;
+  }
+}

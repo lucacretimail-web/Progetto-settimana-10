@@ -1,0 +1,66 @@
+/* FavoriteCityCard: card in rilievo tutta cliccabile, alta quanto le vicine; al passaggio sale di poco, premuta affonda */
+.favorite-city-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  height: 100%;
+  padding: var(--space-5);
+  border-radius: var(--radius-panel);
+  text-decoration: none;
+  background: var(--neu-surface);
+  box-shadow: var(--neu-raised);
+  transition: box-shadow var(--duration-press) ease-out;
+
+  &:hover {
+    box-shadow: var(--neu-raised-hover);
+  }
+
+  &:active {
+    background: var(--neu-surface-pressed);
+    box-shadow: var(--neu-inset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  /* Prima riga: nome a sinistra, ora locale a destra sulla stessa linea di base */
+  .favorite-city-card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .favorite-city-card__name {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .favorite-city-card__time,
+  .favorite-city-card__country,
+  .favorite-city-card__condition {
+    color: var(--sky-ink-muted);
+    font-size: var(--text-sm);
+  }
+
+  .favorite-city-card__time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Meteo di adesso: in fondo alla card, così le temperature della riga stanno alla stessa altezza */
+  .favorite-city-card__now {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: auto;
+    padding-top: var(--space-4);
+  }
+
+  .favorite-city-card__temperature {
+    font-size: var(--text-2xl);
+    font-weight: 200;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+}

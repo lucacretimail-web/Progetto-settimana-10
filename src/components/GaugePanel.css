@@ -1,0 +1,87 @@
+/* GaugePanel: pannello in rilievo; da 768 px i valori a sinistra, la vasca al centro, livello e consiglio a destra; sul telefono uno sotto l'altro, vasca in cima */
+.gauge-panel {
+  margin-bottom: var(--space-7);
+
+  .gauge-panel__panel {
+    display: grid;
+    grid-template-areas: 'gauge' 'summary' 'readings';
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border-radius: var(--radius-panel);
+    background: var(--neu-surface);
+    box-shadow: var(--neu-raised);
+
+    @media (min-width: 768px) {
+      grid-template-areas: 'readings gauge summary';
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: var(--space-6);
+      padding: var(--space-6);
+    }
+  }
+
+  /* Vasca: il cerchio affondato di 13 rem che contiene la misura; --dial-size serve a chi ci disegna dentro */
+  .gauge-panel__gauge {
+    --dial-size: 13rem;
+    grid-area: gauge;
+    justify-self: center;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--dial-size);
+    height: var(--dial-size);
+    border-radius: 50%;
+    background: var(--neu-surface-pressed);
+    box-shadow: var(--neu-inset);
+  }
+
+  /* Livello, consiglio e fonte */
+  .gauge-panel__summary {
+    grid-area: summary;
+  }
+
+  .gauge-panel__level {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-xl);
+    font-weight: 600;
+  }
+
+  .gauge-panel__source {
+    margin: 0;
+    color: var(--sky-ink-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* Valori: sul telefono quante colonne ci stanno (almeno 7 rem l'una, così «0,08 µSv/h» non va a capo), in colonna da 768 px */
+  .gauge-panel__readings {
+    grid-area: readings;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+
+    /* Voce: il valore in fondo, così sulla stessa riga i valori restano allineati anche se un nome va a capo */
+    > div {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    dt {
+      color: var(--sky-ink-muted);
+      font-size: var(--text-sm);
+      font-weight: 400;
+    }
+
+    dd {
+      margin: 0;
+      font-size: var(--text-lg);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}

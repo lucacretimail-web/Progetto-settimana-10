@@ -1,0 +1,27 @@
+/* Header: il logo a sinistra, ricerca e luna a destra; sotto i 576 px la ricerca va a capo e prende tutta la riga.
+   Allineati in alto: quando l'avviso della ricerca compare sotto il campo, logo e luna restano alla riga del campo */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+
+  /* Logo: direttamente sullo sfondo, senza placca, come gli altri elementi del cielo */
+  .site-header__brand {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-right: auto;
+    text-decoration: none;
+  }
+
+  .search-bar {
+    flex: 0 1 28rem;
+
+    @media (max-width: 575.98px) {
+      order: 3;
+      flex-basis: 100%;
+    }
+  }
+}

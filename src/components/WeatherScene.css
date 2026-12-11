@@ -1,0 +1,250 @@
+/* WeatherScene: strato fisso dietro al contenuto del dettaglio, o dentro una slide dell'anteprima della home (z-index −1 dentro .app, che isola il suo contesto); si muovono solo transform e opacity.
+   Sole e luna stanno in alto a destra, dove non c'è testo; nuvole, pioggia, neve e nebbia restano tenui per non abbassare il contrasto */
+.weather-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  /* Dentro l'anteprima della home la scena riempie la slide, non lo schermo */
+  .weather-hero & {
+    position: absolute;
+  }
+
+  /* Livello: uno per tipo di elemento, grande quanto lo schermo */
+  .weather-scene__layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Sole: disco caldo con due anelli, che respira piano; sul nuvoloso più tenue, dietro le nuvole */
+  .weather-scene__sun {
+    --sun-size: clamp(6rem, 18vw, 14rem);
+    position: absolute;
+    top: 8rem;
+    right: max(-2rem, 6vw - 4rem);
+    width: var(--sun-size);
+    height: var(--sun-size);
+    border-radius: 50%;
+    background-color: var(--scene-sun);
+    box-shadow:
+      0 0 0 calc(var(--sun-size) * 0.12) color-mix(in srgb, var(--scene-sun) 25%, transparent),
+      0 0 0 calc(var(--sun-size) * 0.24) color-mix(in srgb, var(--scene-sun) 10%, transparent);
+    animation: scene-breathe 6s ease-in-out infinite alternate;
+
+    /* Nell'anteprima: più piccolo, nell'angolo della slide invece che sotto l'header */
+    .weather-hero & {
+      --sun-size: clamp(3rem, 10vw, 8rem);
+      top: var(--space-5);
+      right: var(--space-5);
+
+      @media (min-width: 768px) {
+        top: var(--space-6);
+        right: var(--space-7);
+      }
+    }
+
+    .weather-scene--cloudy-day & {
+      opacity: 0.6;
+    }
+  }
+
+  /* Luna: falce ricavata da un'ombra interna nel colore del testo; galleggia appena */
+  .weather-scene__moon {
+    --moon-size: clamp(5rem, 13vw, 9rem);
+    position: absolute;
+    top: 8rem;
+    right: max(0rem, 8vw - 2rem);
+    width: var(--moon-size);
+    height: var(--moon-size);
+    border-radius: 50%;
+    box-shadow: inset calc(var(--moon-size) * -0.28) calc(var(--moon-size) * 0.1) 0 0 var(--sky-ink);
+    opacity: 0.9;
+    animation: scene-float 8s ease-in-out infinite alternate;
+
+    /* Nell'anteprima: più piccola, nell'angolo della slide invece che sotto l'header */
+    .weather-hero & {
+      --moon-size: clamp(3rem, 10vw, 6rem);
+      top: var(--space-5);
+      right: var(--space-5);
+
+      @media (min-width: 768px) {
+        top: var(--space-6);
+        right: var(--space-7);
+      }
+    }
+  }
+
+  /* Stelle: punti nella metà alta del cielo, che brillano sfasati */
+  .weather-scene__stars {
+    position: absolute;
+    top: calc(var(--y) * 0.6);
+    left: var(--x);
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background-color: var(--sky-ink);
+    opacity: 0.5;
+    animation: scene-twinkle 3s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.37s);
+  }
+
+  /* Nuvole: pillole con una gobba, opache (inchiostro al 6% sul cielo, così sovrapposte non si scuriscono), che attraversano lo schermo */
+  .weather-scene__clouds {
+    --cloud-width: clamp(10rem, 30vw, 22rem);
+    position: absolute;
+    top: calc(1rem + var(--i) * 5rem);
+    left: 0;
+    width: var(--cloud-width);
+    height: calc(var(--cloud-width) * 0.3);
+    border-radius: var(--radius-pill);
+    background-color: color-mix(in srgb, var(--sky-ink) 6%, var(--sky-bg));
+    animation: scene-drift 80s linear infinite;
+    animation-delay: calc(var(--i) * -27s);
+
+    &::before {
+      content: '';
+      position: absolute;
+      bottom: 40%;
+      left: 20%;
+      width: 45%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background-color: inherit;
+    }
+  }
+
+  /* Pioggia: tratti inclinati che cadono, velocità leggermente diverse */
+  .weather-scene__rain {
+    position: absolute;
+    top: -10%;
+    left: var(--x);
+    width: 2px;
+    height: 1.2rem;
+    border-radius: 1px;
+    background-color: color-mix(in srgb, var(--sky-ink) 35%, transparent);
+    animation: scene-fall calc(0.7s + var(--i) * 0.01s) linear infinite;
+    animation-delay: calc(var(--i) * -0.073s);
+    rotate: 12deg;
+  }
+
+  /* Neve: fiocchi che scendono piano ondeggiando */
+  .weather-scene__snow {
+    position: absolute;
+    top: -5%;
+    left: var(--x);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--sky-ink) 45%, transparent);
+    animation: scene-snowfall calc(7s + var(--i) * 0.1s) linear infinite;
+    animation-delay: calc(var(--i) * -0.6s);
+  }
+
+  /* Nebbia: tre bande larghe e sfocate che vanno avanti e indietro */
+  .weather-scene__fog {
+    position: absolute;
+    top: calc(15% + var(--i) * 25%);
+    left: -20%;
+    width: 140%;
+    height: 5rem;
+    border-radius: var(--radius-pill);
+    background-color: color-mix(in srgb, var(--sky-ink) 10%, transparent);
+    filter: blur(12px);
+    animation: scene-sway 30s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -10s);
+  }
+
+  /* Lampo: tutto lo schermo si accende per un attimo, due volte, ogni 7 s */
+  .weather-scene__flash {
+    position: absolute;
+    inset: 0;
+    background-color: var(--sky-ink);
+    opacity: 0;
+    animation: scene-flash 7s linear infinite;
+  }
+
+  /* Movimento ridotto: restano sole, luna, stelle, nuvole e nebbia fermi; pioggia, neve e lampi spariscono.
+     Il selettore ha due classi come quelli degli elementi e viene dopo, quindi vince (un * da solo ne ha una e perdeva) */
+  @media (prefers-reduced-motion: reduce) {
+    .weather-scene__layer > * {
+      animation: none;
+    }
+
+    .weather-scene__layer--rain,
+    .weather-scene__layer--snow,
+    .weather-scene__layer--flash {
+      display: none;
+    }
+  }
+}
+
+/* Movimenti della scena */
+@keyframes scene-breathe {
+  to {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes scene-float {
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes scene-twinkle {
+  to {
+    opacity: 0.1;
+  }
+}
+
+@keyframes scene-drift {
+  from {
+    transform: translateX(-40vw);
+  }
+
+  to {
+    transform: translateX(110vw);
+  }
+}
+
+@keyframes scene-fall {
+  to {
+    transform: translateY(115vh);
+  }
+}
+
+@keyframes scene-snowfall {
+  50% {
+    transform: translate(1.5rem, 55vh);
+  }
+
+  to {
+    transform: translate(0, 110vh);
+  }
+}
+
+@keyframes scene-sway {
+  to {
+    transform: translateX(8%);
+  }
+}
+
+@keyframes scene-flash {
+  0%,
+  92%,
+  94%,
+  96%,
+  100% {
+    opacity: 0;
+  }
+
+  93% {
+    opacity: 0.18;
+  }
+
+  95% {
+    opacity: 0.1;
+  }
+}

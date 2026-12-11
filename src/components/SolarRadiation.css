@@ -1,0 +1,49 @@
+/* SolarRadiation: il cartello dentro la vasca del GaugePanel, in rilievo; bordo e sole prendono il colore del livello, come la manopola dell'aria */
+.solar-radiation {
+  --level-color: var(--level-good);
+
+  &.solar-radiation--moderate {
+    --level-color: var(--level-moderate);
+  }
+
+  &.solar-radiation--bad {
+    --level-color: var(--level-bad);
+  }
+
+  /* Cartello: un leggero pulse continuo in scala, fermo col movimento ridotto */
+  .solar-radiation__sign {
+    width: 66%;
+    filter: var(--neu-drop-shadow);
+    animation: sign-pulse var(--duration-pulse) ease-in-out infinite alternate;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  /* Lastra: il triangolo gommato col bordo spesso e gli angoli arrotondati */
+  .solar-radiation__plate {
+    fill: url(#solar-sign-surface);
+    stroke: var(--level-color);
+    stroke-width: 6;
+    stroke-linejoin: round;
+  }
+
+  .solar-radiation__ink {
+    fill: var(--level-color);
+  }
+
+  /* Anello al centro del sole: vuoto, col colore della lastra */
+  .solar-radiation__ring {
+    fill: var(--neu-hi);
+    stroke: var(--level-color);
+    stroke-width: 3;
+  }
+}
+
+/* Pulse del cartello: cresce del 5% e torna (alternate) */
+@keyframes sign-pulse {
+  to {
+    transform: scale(1.05);
+  }
+}

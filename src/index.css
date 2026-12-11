@@ -1,111 +1,294 @@
+/* Indice: proprietà registrate, design system (token), basi, app (.app), cieli chiari, cieli, pulsante in rilievo */
+
+/* Proprietà registrate: i colori del cielo sono <color>, così il passaggio da un cielo all'altro si anima */
+@property --sky-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ece4d0;
+}
+
+@property --sky-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #16222e;
+}
+
+@property --sky-ink-muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #4a5866;
+}
+
+/* Design system: font, scala tipografica (Bringhurst), spazi, raggi e durate; i token che dipendono dal cielo stanno in .app */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3rem;
+  --text-temperature: clamp(6rem, 22vw, 11rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --radius-panel: 20px;
+  --radius-pill: 999px;
+  /* Sole della scena: colore decorativo fuori dai cieli, lontano dal testo (gli altri sono quelli dei livelli di aria, raggi UV e radioattività, su .app) */
+  --scene-sun: #ffd66b;
+  --duration-sky: 600ms;
+  --duration-press: 150ms;
+  /* Movimenti continui del dettaglio: il respiro di pallini e cartello, il giro irregolare delle micro-oscillazioni della lancetta */
+  --duration-pulse: 2.4s;
+  --duration-jitter: 2.6s;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
+/* Basi: Bootstrap legge il font da qui */
 body {
-  margin: 0;
+  --bs-body-font-family: var(--font-family);
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+/* App: il cielo come fondo, i token derivati dal cielo, tipografia, link, focus e contenitore */
+.app {
+  /* Rilievo: luce e ombra ricavate dal cielo; questi valori valgono per i cieli scuri, quelli chiari li cambiano sotto */
+  --neu-light-amount: 12%;
+  --neu-dark-amount: 45%;
+  --neu-light: color-mix(in srgb, var(--sky-bg), white var(--neu-light-amount));
+  --neu-dark: color-mix(in srgb, var(--sky-bg), black var(--neu-dark-amount));
+  /* Superficie gonfia, come se il fondo si sollevasse da sotto: luce tonda in alto a sinistra, poi il colore del cielo a metà, così il bordo
+     sfuma nel fondo e la forma la danno solo le ombre; verso l'ombra scurisce appena. Premuta diventa concava, col gradiente diagonale rovesciato.
+     Sui cieli scuri la luce resta il cielo (0%): schiarire abbasserebbe il contrasto del testo bianco (minimo 4,75:1 su cloudy-day) */
+  --neu-hi-amount: 0%;
+  --neu-lo-amount: 12%;
+  --neu-hi: color-mix(in srgb, var(--sky-bg), white var(--neu-hi-amount));
+  --neu-lo: color-mix(in srgb, var(--sky-bg), black var(--neu-lo-amount));
+  --neu-surface: radial-gradient(130% 130% at 28% 22%, var(--neu-hi) 0%, var(--sky-bg) 52%, var(--neu-lo) 100%);
+  --neu-surface-pressed: linear-gradient(145deg, var(--neu-lo), var(--neu-hi));
+  /* Ombre: due voci interne vuote (senza filo sugli spigoli, che disegnerebbe il bordo) e le due ombre morbide; quattro voci nello stesso ordine
+     di --neu-inset, così il passaggio da sollevato a premuto si anima invece di scattare */
+  --neu-no-inset: inset 0 0 0 transparent, inset 0 0 0 transparent;
+  --neu-raised: var(--neu-no-inset), 12px 12px 28px var(--neu-dark), -12px -12px 28px var(--neu-light);
+  --neu-raised-hover: var(--neu-no-inset), 16px 16px 36px var(--neu-dark), -16px -16px 36px var(--neu-light);
+  --neu-raised-sm: var(--neu-no-inset), 8px 8px 18px var(--neu-dark), -8px -8px 18px var(--neu-light);
+  --neu-inset: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light), 0 0 0 transparent, 0 0 0 transparent;
+  /* Rilievo delle forme disegnate in SVG (ingranaggio, cartello UV, zone del contatore): drop-shadow segue il disegno, box-shadow seguirebbe il riquadro */
+  --neu-drop-shadow: drop-shadow(3px 3px 4px var(--neu-dark)) drop-shadow(-2px -2px 3px var(--neu-light));
+  /* Bordi: l'inchiostro al 25% e al 60% (quest'ultimo pieno, almeno 3:1 su ogni cielo) */
+  --sky-line: color-mix(in srgb, var(--sky-ink) 25%, transparent);
+  --sky-line-strong: color-mix(in srgb, var(--sky-ink) 60%, var(--sky-bg));
+  /* Livelli di qualità dell'aria, raggi UV e radioattività: verde (buono), ambra (moderato) e rosso (cattivo) chiari per i cieli scuri e medi, almeno 3:1 su ogni cielo (minimi: 4,12, 4,03, 3,33) */
+  --level-good: #7ef0a8;
+  --level-moderate: #ffd166;
+  --level-bad: #ffb0a8;
+  --bs-body-color: var(--sky-ink);
+  --bs-secondary-color: var(--sky-ink-muted);
+  --bs-border-color: var(--sky-line);
+  min-height: 100dvh;
+  isolation: isolate;
+  background-color: var(--sky-bg);
+  color: var(--sky-ink);
+  color-scheme: dark;
+  transition:
+    --sky-bg var(--duration-sky) ease-out,
+    --sky-ink var(--duration-sky) ease-out,
+    --sky-ink-muted var(--duration-sky) ease-out;
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+  h1 {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    line-height: 1.1;
+
+    @media (min-width: 768px) {
+      font-size: var(--text-3xl);
+    }
+  }
+
+  h2 {
+    margin-bottom: var(--space-5);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  p {
+    max-width: 60ch;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Focus: anello nell'inchiostro del cielo; quello azzurro di Bootstrap su alcuni cieli quasi non si vede */
+  :focus-visible {
+    outline: 3px solid var(--sky-ink);
+    outline-offset: 2px;
+  }
+
+  .container {
+    max-width: 72rem;
+    padding-inline: var(--space-4);
+
+    @media (min-width: 576px) {
+      padding-inline: var(--space-6);
+    }
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+/* Cieli chiari (neve, nebbia, base): luce come tinta appena più chiara del fondo, al 40% di bianco, e cuscino al 35% (al 62% facevano un alone bianco sopra gli elementi, sotto il 30% tutto si appiattisce), ombra morbida al 18%; in modalità notte tornano come i cieli scuri */
+[data-sky='snow'],
+[data-sky='mist'],
+[data-sky='base'] {
+  --neu-light-amount: 40%;
+  --neu-dark-amount: 18%;
+  --neu-hi-amount: 35%;
+  --neu-lo-amount: 4%;
+  /* Livelli scuri sui cieli chiari (minimi su mist: 4,01, 4,08, 4,28) */
+  --level-good: #17663a;
+  --level-moderate: #7a4f00;
+  --level-bad: #a61c1c;
+  color-scheme: light;
+
+  [data-theme='dark'] & {
+    --neu-light-amount: 12%;
+    --neu-dark-amount: 45%;
+    --neu-hi-amount: 0%;
+    --neu-lo-amount: 12%;
+    --level-good: #7ef0a8;
+    --level-moderate: #ffd166;
+    --level-bad: #ffb0a8;
+    color-scheme: dark;
   }
 }
-p {
-  margin: 0;
+
+/* Cieli: fondo, inchiostro e inchiostro secondario, ognuno con la sua versione notturna, così il pulsante cambia la pagina su ogni cielo (contrasti nel Design system) */
+[data-sky='clear-day'] {
+  --sky-bg: #1e5fa6;
+  --sky-ink: #fff;
+  --sky-ink-muted: #d6e6f7;
+
+  [data-theme='dark'] & {
+    --sky-bg: #174a82;
+    --sky-ink-muted: #cfe0f2;
+  }
 }
 
-code,
-.counter {
-  font-family: var(--mono);
+[data-sky='cloudy-day'] {
+  --sky-bg: #56677a;
+  --sky-ink: #fff;
+  --sky-ink-muted: #e3e9ef;
+
+  [data-theme='dark'] & {
+    --sky-bg: #3b4857;
+    --sky-ink-muted: #d5dde5;
+  }
+}
+
+[data-sky='night'] {
+  --sky-bg: #1a1f45;
+  --sky-ink: #fff;
+  --sky-ink-muted: #c9ccea;
+
+  [data-theme='dark'] & {
+    --sky-bg: #10132e;
+  }
+}
+
+[data-sky='rain'] {
+  --sky-bg: #34495e;
+  --sky-ink: #fff;
+  --sky-ink-muted: #cbd6e1;
+
+  [data-theme='dark'] & {
+    --sky-bg: #243341;
+  }
+}
+
+[data-sky='storm'] {
+  --sky-bg: #2b2640;
+  --sky-ink: #fff;
+  --sky-ink-muted: #d4cfe6;
+
+  [data-theme='dark'] & {
+    --sky-bg: #1c1929;
+  }
+}
+
+[data-sky='snow'] {
+  --sky-bg: #e9eff4;
+  --sky-ink: #16222e;
+  --sky-ink-muted: #3f4e5c;
+
+  [data-theme='dark'] & {
+    --sky-bg: #2c3844;
+    --sky-ink: #f1f5f8;
+    --sky-ink-muted: #c2cdd8;
+  }
+}
+
+[data-sky='mist'] {
+  --sky-bg: #c9cfd4;
+  --sky-ink: #16222e;
+  --sky-ink-muted: #3a4550;
+
+  [data-theme='dark'] & {
+    --sky-bg: #3b424a;
+    --sky-ink: #f2f4f6;
+    --sky-ink-muted: #ccd2d8;
+  }
+}
+
+/* Base: crema carta vecchia, il tono anni '50 del logo; medio-chiaro, perché su un fondo quasi bianco la luce del rilievo non si vede */
+[data-sky='base'] {
+  --sky-bg: #ece4d0;
+  --sky-ink: #16222e;
+  --sky-ink-muted: #4a5866;
+
+  [data-theme='dark'] & {
+    --sky-bg: #121821;
+    --sky-ink: #e9eef3;
+    --sky-ink-muted: #a7b3c0;
+  }
+}
+
+/* Pulsante in rilievo: Cerca, Riprova, la modalità notte e, come link, le ricerche recenti; premuto affonda, poi torna su */
+.neu-button {
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding-inline: var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--neu-surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--neu-raised-sm);
+  transition: box-shadow var(--duration-press) ease-out;
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  &:active {
+    background: var(--neu-surface-pressed);
+    box-shadow: var(--neu-inset);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }

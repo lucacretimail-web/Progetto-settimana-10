@@ -1,0 +1,35 @@
+/* Home: il claim sopra l'anteprima, più piccolo del titolo di una pagina perché l'elemento forte resta l'anteprima (con .app vince sulla regola .app h1) */
+.app .home__claim {
+  margin-bottom: var(--space-5);
+  font-size: var(--text-xl);
+}
+
+/* Oggi: sotto l'anteprima la data e gli estremi di adesso, staccati dalle città preferite */
+.home__today {
+  margin-bottom: var(--space-7);
+  color: var(--sky-ink-muted);
+  font-size: var(--text-sm);
+
+  .home__date {
+    margin-bottom: var(--space-2);
+  }
+
+  .home__extremes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: 0;
+  }
+}
+
+/* Ricerche recenti: pillole in rilievo che vanno a capo */
+.home__recent {
+  margin-top: var(--space-7);
+
+  .home__recent-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin: 0;
+  }
+}

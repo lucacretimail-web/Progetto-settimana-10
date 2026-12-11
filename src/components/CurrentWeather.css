@@ -1,0 +1,56 @@
+/* CurrentWeather: città e paese, condizioni, la temperatura enorme e leggera (l'elemento forte), il pannello dei dati in rilievo */
+.current-weather {
+  margin-bottom: var(--space-7);
+
+  .current-weather__country {
+    color: var(--sky-ink-muted);
+    font-size: var(--text-sm);
+    font-weight: 400;
+  }
+
+  .current-weather__condition {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+
+  /* Temperatura: peso 200 e la dimensione ottica la sceglie il font a questa grandezza (asse opsz al massimo) */
+  .current-weather__temperature {
+    margin-block: var(--space-2) var(--space-5);
+    font-size: var(--text-temperature);
+    font-weight: 200;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .current-weather__details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+    margin: 0;
+    padding: var(--space-5);
+    border-radius: var(--radius-panel);
+    background: var(--neu-surface);
+    box-shadow: var(--neu-raised);
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    dt {
+      color: var(--sky-ink-muted);
+      font-size: var(--text-sm);
+      font-weight: 400;
+    }
+
+    dd {
+      margin: 0;
+      font-size: var(--text-lg);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}

@@ -1,0 +1,117 @@
+/* WeatherHero: Carousel di react-bootstrap in dissolvenza dentro un pannello in rilievo, coi pallini sotto a destra.
+   Ogni slide prende i colori da data-sky, come la pagina, quindi segue anche la modalità notte */
+.weather-hero {
+  margin-bottom: var(--space-4);
+
+  /* Carousel: lascia sotto il pannello la riga dei pallini */
+  .carousel {
+    padding-bottom: calc(24px + var(--space-3));
+  }
+
+  /* Pannello: l'area delle slide, che taglia la scena ai bordi arrotondati */
+  .carousel-inner {
+    height: clamp(16rem, 40vw, 24rem);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--neu-raised);
+  }
+
+  .carousel-item {
+    height: 100%;
+  }
+
+  /* Città: tutta un link al suo dettaglio; nome in alto, temperatura e condizioni in basso, la scena dietro (isolata nella slide) */
+  .weather-hero__slide {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: var(--space-6);
+    background-color: var(--sky-bg);
+    color: var(--sky-ink);
+    text-decoration: none;
+
+    /* Focus: dentro il bordo, perché il pannello taglia quello che esce */
+    &:focus-visible {
+      outline-offset: -6px;
+    }
+  }
+
+  /* Luogo: il paese sotto il nome, così il testo resta a sinistra, lontano dal sole e dalla luna */
+  .weather-hero__place {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .weather-hero__city {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    line-height: 1.1;
+
+    @media (min-width: 768px) {
+      font-size: var(--text-3xl);
+    }
+  }
+
+  .weather-hero__country {
+    color: var(--sky-ink-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* Adesso: temperatura e condizioni sulla stessa linea di base, a capo se lo spazio non basta */
+  .weather-hero__now {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-5);
+  }
+
+  /* Temperatura: grande e leggera come nel dettaglio, un po' più piccola */
+  .weather-hero__temperature {
+    font-size: clamp(4rem, 14vw, 8rem);
+    font-weight: 200;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .weather-hero__condition {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-lg);
+  }
+
+  /* Pallini: i pulsanti del Carousel, sotto il pannello a destra; il bersaglio è 24 px, il pallino 10; pieno quello attivo, vuoto gli altri */
+  .carousel-indicators {
+    justify-content: flex-end;
+    gap: var(--space-1);
+    margin: 0;
+
+    [data-bs-target] {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      border: 0;
+      background-color: transparent;
+      opacity: 1;
+
+      &::before {
+        content: '';
+        width: 10px;
+        height: 10px;
+        border: 2px solid var(--sky-ink-muted);
+        border-radius: 50%;
+      }
+
+      &.active::before {
+        border-color: var(--sky-ink);
+        background-color: var(--sky-ink);
+      }
+    }
+  }
+}

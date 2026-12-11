@@ -1,0 +1,32 @@
+/* SearchBar: campo affondato a pillola col contorno visibile, pulsante in rilievo, avviso affondato sotto */
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+
+  .search-bar__input {
+    flex: 1 1 10rem;
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: var(--space-5);
+    border: 1px solid var(--sky-line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--neu-surface-pressed);
+    color: inherit;
+    box-shadow: var(--neu-inset);
+
+    &::placeholder {
+      color: var(--sky-ink-muted);
+    }
+  }
+
+  .search-bar__alert {
+    --bs-alert-color: var(--sky-ink);
+    --bs-alert-border-color: transparent;
+    flex-basis: 100%;
+    margin: 0;
+    border-radius: var(--radius-panel);
+    background: var(--neu-surface-pressed);
+    box-shadow: var(--neu-inset);
+  }
+}

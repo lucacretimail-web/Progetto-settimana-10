@@ -1,0 +1,68 @@
+/* AirQuality: la manopola dentro la vasca del GaugePanel; i pallini partono dall'alto e girano in senso orario, e il tono del livello sceglie il colore di pallini accesi e numero */
+.air-quality__dial {
+  --level-color: var(--level-good);
+
+  &.air-quality__dial--moderate {
+    --level-color: var(--level-moderate);
+  }
+
+  &.air-quality__dial--bad {
+    --level-color: var(--level-bad);
+  }
+
+  /* Pallino: messo al centro, ruotato del suo angolo e spinto fuori fino al suo anello (44%, 38% e 32% del diametro) */
+  .air-quality__dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    margin: -3px;
+    border-radius: 50%;
+    background-color: var(--sky-line);
+    transform: rotate(var(--angle)) translateY(calc(var(--dial-size) * (-0.44 + var(--ring) * 0.06)));
+
+    /* Acceso: nel colore del livello, con un respiro lento dell'opacità; fermo col movimento ridotto */
+    &.air-quality__dot--lit {
+      background-color: var(--level-color);
+      animation: lit-pulse var(--duration-pulse) ease-in-out infinite alternate;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+  }
+
+  /* Centro: disco in rilievo col livello, dentro l'anello più piccolo */
+  .air-quality__value {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    width: 45%;
+    height: 45%;
+    border-radius: 50%;
+    background: var(--neu-surface);
+    box-shadow: var(--neu-raised-sm);
+  }
+
+  .air-quality__number {
+    color: var(--level-color);
+    font-size: var(--text-3xl);
+    font-weight: 200;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .air-quality__scale {
+    color: var(--sky-ink-muted);
+    font-size: var(--text-sm);
+  }
+}
+
+/* Respiro dei pallini accesi: dall'opacità piena a poco più di metà e ritorno (alternate) */
+@keyframes lit-pulse {
+  to {
+    opacity: 0.55;
+  }
+}
